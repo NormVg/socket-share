@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Folder Backup Server</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h1>Folder Backup Server</h1>
+                </div>
+                <div class="server-info">
+                    <div class="status-indicator" id="statusIndicator">
+                        <i class="fas fa-circle"></i>
+                        <span id="statusText">Connecting...</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section">
+                <div class="upload-container">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h2>Upload Your Folders</h2>
+                            <p>Drag and drop folders here or click to browse</p>
+                            <button class="browse-btn" id="browseBtn">
+                                <i class="fas fa-folder-open"></i>
+                                Browse Folders
+                            </button>
+                            <input type="file" id="fileInput" multiple webkitdirectory directory style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <!-- Progress Section -->
+                    <div class="progress-section" id="progressSection" style="display: none;">
+                        <div class="progress-header">
+                            <h3>Upload Progress</h3>
+                            <button class="close-btn" id="closeProgress">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="progress-info">
+                                <span id="progressText">0%</span>
+                                <span id="progressDetails">0 files uploaded</span>
+                            </div>
+                        </div>
+                        <div class="upload-list" id="uploadList"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Storage Info -->
+            <section class="storage-section">
+                <div class="storage-card">
+                    <div class="storage-header">
+                        <i class="fas fa-hdd"></i>
+                        <h3>Storage Information</h3>
+                    </div>
+                    <div class="storage-content" id="storageContent">
+                        <div class="storage-item">
+                            <span class="label">Total Space:</span>
+                            <span class="value" id="totalSpace">Loading...</span>
+                        </div>
+                        <div class="storage-item">
+                            <span class="label">Used Space:</span>
+                            <span class="value" id="usedSpace">Loading...</span>
+                        </div>
+                        <div class="storage-item">
+                            <span class="label">Free Space:</span>
+                            <span class="value" id="freeSpace">Loading...</span>
+                        </div>
+                        <div class="storage-usage">
+                            <div class="usage-bar">
+                                <div class="usage-fill" id="usageFill"></div>
+                            </div>
+                            <span class="usage-text" id="usageText">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sessions Section -->
+            <section class="sessions-section">
+                <div class="sessions-header">
+                    <h3>Backup Sessions</h3>
+                    <button class="refresh-btn" id="refreshSessions">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+                <div class="sessions-grid" id="sessionsGrid">
+                    <div class="loading-spinner" id="sessionsLoading">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <span>Loading sessions...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Session Detail Modal -->
+    <div class="modal" id="sessionModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Session Details</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Session details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <i class="toast-icon" id="toastIcon"></i>
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
